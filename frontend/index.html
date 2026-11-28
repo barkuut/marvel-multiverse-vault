@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marvel Multiverse Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Marvel Multiverse Vault</h1>
+      <p class="tagline">Claim STARK. Collect heroes from across the multiverse.</p>
+    </div>
+    <span id="networkBadge" class="badge">Not connected</span>
+    <span id="walletAddress"></span>
+    <button id="connectBtn">Connect Wallet</button>
+  </header>
+
+  <main>
+    <section class="dashboard">
+      <div class="panel" id="balancePanel">
+        <h2>Your STARK Balance</h2>
+        <p id="starkBalance">-</p>
+      </div>
+
+      <div class="panel" id="faucetPanel">
+        <h2>Stark Industries Faucet</h2>
+        <button id="claimBtn">Claim Free STARK</button>
+        <p id="cooldownText"></p>
+      </div>
+
+      <div class="panel" id="transferPanel">
+        <h2>Transfer STARK</h2>
+        <input id="transferTo" placeholder="Recipient address (0x...)">
+        <input id="transferAmount" type="number" min="0" step="any" placeholder="Amount">
+        <button id="transferBtn">Send STARK</button>
+      </div>
+    </section>
+
+    <h2 class="section-title">Hero <span>Shop</span></h2>
+    <section id="shop" class="card-grid">
+      <div class="hero-card hero-0">
+        <img src="assets/hero0.png" alt="Iron Man" onerror="this.onerror=null;this.src='assets/hero0.svg'">
+        <div class="hero-body">
+          <h3>Iron Man</h3>
+          <p class="hero-role">Armored genius</p>
+          <p class="price">Price: ...</p>
+          <button class="mint-btn" data-herotype="0">Mint</button>
+        </div>
+      </div>
+      <div class="hero-card hero-1">
+        <img src="assets/hero1.png" alt="Thor" onerror="this.onerror=null;this.src='assets/hero1.svg'">
+        <div class="hero-body">
+          <h3>Thor</h3>
+          <p class="hero-role">God of thunder</p>
+          <p class="price">Price: ...</p>
+          <button class="mint-btn" data-herotype="1">Mint</button>
+        </div>
+      </div>
+      <div class="hero-card hero-2">
+        <img src="assets/hero2.png" alt="Hulk" onerror="this.onerror=null;this.src='assets/hero2.svg'">
+        <div class="hero-body">
+          <h3>Hulk</h3>
+          <p class="hero-role">Gamma giant</p>
+          <p class="price">Price: ...</p>
+          <button class="mint-btn" data-herotype="2">Mint</button>
+        </div>
+      </div>
+      <div class="hero-card hero-3">
+        <img src="assets/hero3.png" alt="Spider-Man" onerror="this.onerror=null;this.src='assets/hero3.svg'">
+        <div class="hero-body">
+          <h3>Spider-Man</h3>
+          <p class="hero-role">Friendly neighborhood hero</p>
+          <p class="price">Price: ...</p>
+          <button class="mint-btn" data-herotype="3">Mint</button>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">My <span>Collection</span></h2>
+    <section id="collectionPanel" class="card-grid">
+      <div id="collection"></div>
+    </section>
+  </main>
+
+  <div class="status-bar">
+    <div id="loader" style="display:none">Waiting for the blockchain...</div>
+    <p id="statusMessage"></p>
+    <a id="txLink" href="#" target="_blank" rel="noopener"></a>
+  </div>
+
+  <footer id="footer"></footer>
+
+  <script src="vault-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

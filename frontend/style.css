@@ -1,0 +1,174 @@
+/* style.css - Marvel Multiverse Vault theme */
+:root {
+  --bg: #0B0B12;
+  --panel: #14141f;
+  --panel-2: #1b1b2a;
+  --red: #ED1D24;
+  --gold: #F5C518;
+  --text: #f2f2f6;
+  --muted: #9a9ab0;
+  --accent: var(--red);
+  --heading: "Bebas Neue", Impact, "Arial Narrow Bold", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--body);
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 5%, rgba(237, 29, 36, .22), transparent 40%),
+    radial-gradient(circle at 90% 25%, rgba(245, 197, 24, .12), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(58, 160, 255, .10), transparent 45%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { font-family: var(--heading); font-weight: 400; letter-spacing: .06em; margin: 0; }
+
+/* ---------- header ---------- */
+header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+  padding: 14px clamp(16px, 4vw, 48px);
+  background: rgba(11, 11, 18, .88);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--red), var(--gold), var(--red)) 1;
+}
+.brand { flex: 1 1 280px; }
+header h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 30px rgba(237, 29, 36, .35);
+}
+.tagline { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+#walletAddress { font-family: ui-monospace, Consolas, monospace; color: var(--gold); }
+
+.badge {
+  padding: 5px 12px; border-radius: 999px; font-size: .85rem; font-weight: 600;
+  background: var(--panel-2); color: var(--muted); border: 1px solid rgba(255,255,255,.12);
+}
+.badge.ok  { color: #6dff9b; border-color: #6dff9b66; }
+.badge.bad { color: #ff7b7b; border-color: #ff7b7b66; }
+
+/* ---------- layout ---------- */
+main { max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px) 120px; }
+.dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 40px; }
+
+.panel {
+  background: linear-gradient(160deg, var(--panel), var(--panel-2));
+  border: 1px solid rgba(245, 197, 24, .22);
+  border-radius: 16px; padding: 22px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+}
+.panel h2 { font-size: 1.5rem; color: var(--gold); margin-bottom: 12px; }
+
+#starkBalance {
+  margin: 0; font-family: var(--heading); font-size: 3rem; letter-spacing: .04em;
+  color: var(--gold); text-shadow: 0 0 22px rgba(245, 197, 24, .45);
+}
+#cooldownText { color: var(--muted); margin: 12px 0 0; font-size: .95rem; }
+
+/* ---------- controls ---------- */
+button {
+  font-family: var(--body); font-weight: 700; font-size: 1rem; cursor: pointer;
+  padding: 11px 18px; border: 0; border-radius: 10px; color: #fff;
+  background: linear-gradient(135deg, var(--red), #a50f14);
+  transition: transform .15s, box-shadow .2s, filter .2s;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 22px rgba(237, 29, 36, .65); }
+button:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+button:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.5); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+input {
+  width: 100%; margin-bottom: 10px; padding: 11px 12px; font-size: 1rem; font-family: var(--body);
+  color: var(--text); background: #0d0d16; border: 1px solid rgba(255,255,255,.15); border-radius: 10px;
+}
+input::placeholder { color: #6c6c84; }
+#transferPanel button { width: 100%; }
+
+/* ---------- hero shop & collection ---------- */
+.section-title { font-size: 2.2rem; margin: 10px 0 18px; color: var(--text); }
+.section-title span { color: var(--red); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-bottom: 44px; }
+
+.hero-0 { --accent: #F5C518; }
+.hero-1 { --accent: #6cc0ff; }
+.hero-2 { --accent: #7dff5a; }
+.hero-3 { --accent: #ff4b57; }
+
+.hero-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  background: var(--panel); border: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 18px; transition: transform .25s, box-shadow .25s;
+}
+.hero-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 14px 40px color-mix(in srgb, var(--accent) 55%, transparent); }
+.hero-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #0d0d16; }
+.hero-body { padding: 14px 16px 18px; }
+.hero-card h3 { font-size: 1.7rem; color: var(--accent); }
+.hero-role { margin: 2px 0 8px; color: var(--muted); font-size: .9rem; }
+.price { margin: 0 0 12px; font-weight: 700; color: var(--gold); }
+.mint-btn { width: 100%; }
+#collection { display: contents; }
+#collection > p { grid-column: 1 / -1; color: var(--muted); }
+.owned p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+
+/* mint reveal (class .revealed is added by script.js to a new card) */
+.revealed { animation: reveal 1s ease-out both; }
+@keyframes reveal {
+  0%   { transform: perspective(800px) rotateY(90deg) scale(.8); opacity: 0; box-shadow: 0 0 0 transparent; }
+  60%  { transform: perspective(800px) rotateY(-8deg) scale(1.05); opacity: 1; box-shadow: 0 0 60px var(--accent); }
+  100% { transform: perspective(800px) rotateY(0) scale(1); }
+}
+
+/* ---------- status area (loader, messages, tx link) ---------- */
+.status-bar {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: min(92vw, 560px); pointer-events: none;
+}
+.status-bar > * { pointer-events: auto; }
+#statusMessage, #loader, #txLink {
+  margin: 0; padding: 10px 16px; border-radius: 12px; font-size: .95rem; text-align: center;
+  background: rgba(20, 20, 31, .96); border: 1px solid rgba(255,255,255,.15);
+}
+#statusMessage:empty, #txLink:empty { display: none; }
+#statusMessage.success { border-color: #6dff9b; color: #6dff9b; }
+#statusMessage.error   { border-color: #ff6b6b; color: #ff8c8c; }
+#statusMessage.info    { border-color: var(--gold); color: var(--gold); }
+#txLink { color: #6cc0ff; text-decoration: none; }
+#txLink:hover { text-decoration: underline; }
+
+/* arc reactor spinner */
+#loader { align-items: center; gap: 12px; color: var(--text); }
+#loader::before {
+  content: ""; width: 26px; height: 26px; border-radius: 50%; flex: none;
+  border: 3px solid rgba(111, 230, 255, .25); border-top-color: #6fe6ff; border-bottom-color: #6fe6ff;
+  box-shadow: 0 0 14px #6fe6ff, inset 0 0 8px #6fe6ff;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+footer {
+  padding: 24px; text-align: center; color: var(--muted); font-size: .8rem; word-break: break-all;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+footer a { color: var(--gold); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 600px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .hero-card h3 { font-size: 1.3rem; }
+  #starkBalance { font-size: 2.4rem; }
+}
+@media (max-width: 380px) { .card-grid { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
