@@ -1,0 +1,19 @@
+{
+  "sepolia": {
+    "chainId": 11155111,
+    "deployer": "0x16c4fc8C3Dd58191AB9Ec4A82205905C2DB9D323",
+    "deployedAt": "2026-11-28T06:13:03.925Z",
+    "starkToken": {
+      "address": "0x1E3c33b1BAb6345EbbA059B711DF0e0C2eDeaf68",
+      "args": []
+    },
+    "heroNFT": {
+      "address": "0x2f17c8779e7063a18d416F6a67D40f13EB36cd57",
+      "args": [
+        "0x1E3c33b1BAb6345EbbA059B711DF0e0C2eDeaf68",
+        "0x16c4fc8C3Dd58191AB9Ec4A82205905C2DB9D323",
+        ""
+      ]
+    }
+  }
+}
