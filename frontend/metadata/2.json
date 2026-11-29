@@ -1,0 +1,15 @@
+{
+  "name": "Hulk",
+  "description": "Hero Card from the Marvel Multiverse Vault. Gamma giant. Pure unstoppable strength.",
+  "image": "https://raw.githubusercontent.com/barkuut/marvel-multiverse-vault/main/frontend/assets/hero2.svg",
+  "attributes": [
+    {
+      "trait_type": "Power",
+      "value": 92
+    },
+    {
+      "trait_type": "Rank",
+      "value": "Epic"
+    }
+  ]
+}

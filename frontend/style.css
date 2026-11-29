@@ -40,6 +40,7 @@ header {
   border-image: linear-gradient(90deg, var(--red), var(--gold), var(--red)) 1;
 }
 .brand { flex: 1 1 280px; }
+.logo { width: 54px; height: 54px; filter: drop-shadow(0 0 10px rgba(111, 230, 255, .6)); }
 header h1 {
   font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1;
   background: linear-gradient(90deg, var(--red), var(--gold));

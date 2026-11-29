@@ -1,0 +1,15 @@
+{
+  "name": "Iron Man",
+  "description": "Hero Card from the Marvel Multiverse Vault. Armored genius. Powered by an arc reactor.",
+  "image": "https://raw.githubusercontent.com/barkuut/marvel-multiverse-vault/main/frontend/assets/hero0.svg",
+  "attributes": [
+    {
+      "trait_type": "Power",
+      "value": 90
+    },
+    {
+      "trait_type": "Rank",
+      "value": "Legendary"
+    }
+  ]
+}
